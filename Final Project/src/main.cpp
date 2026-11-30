@@ -32,8 +32,7 @@ float readTemperature() {
     }
 
     // Calculate thermistor resistance
-    float resistance = SERIES_RESISTOR *
-                      ((float)adcValue / (4095.0 - adcValue));
+    float resistance = SERIES_RESISTOR * ((float)adcValue / (4095.0 - adcValue));
 
     // Calculate temperature using Beta equation
     float steinhart = resistance / NOMINAL_RESISTANCE;
@@ -48,7 +47,6 @@ float readTemperature() {
 
 
 void setup () {
-
     Serial.begin(115200);
 
     pinMode(pumpEnable, OUTPUT);
@@ -62,7 +60,7 @@ void setup () {
     analogWrite(pumpEnable, 0);
     analogWrite(augerEnable, 0);
     analogWrite(agitatorEnable, 0);
-
+    delay(2000);
     Serial.println("System Ready");
 }
 
