@@ -1,6 +1,9 @@
 #include <Arduino.h>
 #include <math.h>
 
+// heater pin
+const int heaterEnable = 12;
+
 // pump pin
 const int pumpEnable = 9;
 
@@ -49,6 +52,8 @@ float readTemperature() {
 void setup () {
     Serial.begin(115200);
 
+
+    //pinMode(heaterEnable, INPUT_PULLDOWN);
     pinMode(pumpEnable, OUTPUT);
     pinMode(augerEnable, OUTPUT);
     pinMode(agitatorEnable, OUTPUT);
@@ -56,6 +61,8 @@ void setup () {
     pinMode(thermistorPin, INPUT);
 
     analogReadResolution(12);
+
+    analogWrite(heaterEnable, 0);
 
     analogWrite(pumpEnable, 0);
     analogWrite(augerEnable, 0);
@@ -82,6 +89,14 @@ void loop () {
             Serial.println(" C");
         }
     }
+
+    // turn heater on
+    analogWrite(heaterEnable, 255);
+    delay(10000);
+    
+    // turn heater off
+    analogWrite(heaterEnable, 0);
+    delay(5000);
 
     // turn on pump
     analogWrite(pumpEnable, 200);
