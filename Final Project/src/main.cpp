@@ -2,33 +2,46 @@
 #include <math.h>
 
 // pump pin
-int ch1 = 9;
+const int pumpEnable = 9;
 
 // auger pin
-int ch2 = 10;
+const int augerEnable = 10;
+
+// agitator pin
+const int agitatorEnable = 11;
 
 
 void setup () {
+    pinMode(pumpEnable, OUTPUT);
+    pinMode(augerEnable, OUTPUT);
+    pinMode(agitatorEnable, OUTPUT);
     
+    analogWrite(pumpEnable, 0);
+    analogWrite(augerEnable, 0);
+    analogWrite(agitatorEnable, 0);
 }
 
 void loop () {
     // turn on pump
-    analogWrite(ch1, 100);
-
+    analogWrite(pumpEnable, 200);
     delay(5000);
 
     // turn off pump
-    analogWrite(ch1, 0);
+    analogWrite(pumpEnable, 0);
+    delay(3000);
 
-    delay(1000);
-
-    // turn on auger
-    analogWrite(ch2, 100);
+    // turn on auger and agitator on
+    analogWrite(augerEnable, 100);
+    analogWrite(agitatorEnable, 100);
 
     delay(5000);
 
-    // turn off auger
-    analogWrite(ch2, 0);
+    // turn auger off while keeping agitator on
+    analogWrite(augerEnable, 0);
+    delay(5000);
 
+    // turn off agitator
+    analogWrite(agitatorEnable, 0);
+    
+    delay(10000);
 }
