@@ -24,6 +24,8 @@ const float BETA = 3950.0; // verify later
 unsigned long lastTempRead = 0;
 const unsigned long TEMP_INTERVAL = 1000;
 
+// Note for future: Goal temp for resevoir is ~37 degrees C
+
 // temperature function
 float readTemperature() {
 
@@ -48,6 +50,29 @@ float readTemperature() {
     return steinhart - 273.15;
 }
 
+void timedWait(unsigned long duration, bool senseTemperature = false) {
+
+    unsigned long startTime = millis();
+
+    while (millis() - startTime < duration) {
+
+        if (senseTemperature && millis() - lastTempRead >= TEMP_INTERVAL) {
+
+            lastTempRead = millis();
+
+            float temperature = readTemperature();
+
+            if (isnan(temperature)) {
+                Serial.println("Invalid thermistor reading");
+            }
+            else {
+                Serial.print("Temperature: ");
+                Serial.print(temperature);
+                Serial.println(" C");
+            }
+        }
+    }
+}
 
 void setup () {
     Serial.begin(115200);
@@ -73,51 +98,38 @@ void setup () {
 
 void loop () {
 
-    // Read temperature every second
-    if (millis() - lastTempRead >= TEMP_INTERVAL) {
-
-        lastTempRead = millis();
-
-        float temperature = readTemperature();
-
-        if (isnan(temperature)) {
-            Serial.println("Invalid thermistor reading");
-        }
-        else {
-            Serial.print("Temperature: ");
-            Serial.print(temperature);
-            Serial.println(" C");
-        }
-    }
+    // reset temp timer
+    lastTempRead = millis();
 
     // turn heater on
     analogWrite(heaterEnable, 255);
-    delay(10000);
+    timedWait(60000, true);
     
     // turn heater off
     analogWrite(heaterEnable, 0);
-    delay(5000);
+    timedWait(5000);
 
     // turn on pump
     analogWrite(pumpEnable, 200);
-    delay(5000);
+    timedWait(5000);
 
     // turn off pump
     analogWrite(pumpEnable, 0);
-    delay(3000);
+    timedWait(3000);
 
     // turn on auger and agitator on
     analogWrite(augerEnable, 100);
     analogWrite(agitatorEnable, 100);
 
-    delay(5000);
+    timedWait(5000);
 
     // turn auger off while keeping agitator on
     analogWrite(augerEnable, 0);
-    delay(5000);
+    timedWait(5000);
 
     // turn off agitator
     analogWrite(agitatorEnable, 0);
-    
-    delay(10000);
+    timedWait(10000);
+
+
 }
