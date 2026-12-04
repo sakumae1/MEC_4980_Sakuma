@@ -78,7 +78,7 @@ void setup () {
     Serial.begin(115200);
 
 
-    //pinMode(heaterEnable, INPUT_PULLDOWN);
+    pinMode(heaterEnable, OUTPUT); // why don't I need this?
     pinMode(pumpEnable, OUTPUT);
     pinMode(augerEnable, OUTPUT);
     pinMode(agitatorEnable, OUTPUT);
@@ -103,7 +103,7 @@ void loop () {
 
     // turn heater on
     analogWrite(heaterEnable, 255);
-    timedWait(60000, true);
+    timedWait(300000, true);
     
     // turn heater off
     analogWrite(heaterEnable, 0);
@@ -131,5 +131,11 @@ void loop () {
     analogWrite(agitatorEnable, 0);
     timedWait(10000);
 
+    // sequence stopped afer 1 cycle
+    Serial.println("Cycle Complete");
 
+    // stop loop
+    while(true) {
+        // do nothing
+    }
 }
