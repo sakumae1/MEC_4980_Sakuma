@@ -103,32 +103,40 @@ void loop () {
 
     // turn heater on
     analogWrite(heaterEnable, 255);
-    timedWait(2000, true); // set back to 300000 later
+    Serial.println("Heater On");
+    timedWait(180000, true); // set back to 300000 later
+    
     
     // turn heater off
     analogWrite(heaterEnable, 0);
+    Serial.println("Heater Off");
     timedWait(2000);
-
+    
     // turn on pump
     analogWrite(pumpEnable, 255);
+    Serial.println("Pump On");
     timedWait(2000); // TIMED: for 8 oz of water run for ~240000 ms or 4 minutes
 
     // turn off pump
     analogWrite(pumpEnable, 0);
+    Serial.println("Pump Off");
     timedWait(2000);
 
     // turn on auger and agitator on
     analogWrite(augerEnable, 200);
     analogWrite(agitatorEnable, 100);
+    Serial.println("Auger & Agitator On");
 
-    timedWait(60000); // time later
+    timedWait(2000); // time later
 
     // turn auger off while keeping agitator on
     analogWrite(augerEnable, 0);
+    Serial.println("Auger Off");
     timedWait(5000);
 
     // turn off agitator
     analogWrite(agitatorEnable, 0);
+    Serial.println("Agitator Off");
     timedWait(10000);
 
     // sequence stopped afer 1 cycle
