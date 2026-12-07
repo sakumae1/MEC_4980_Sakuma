@@ -78,7 +78,7 @@ void setup () {
     Serial.begin(115200);
 
 
-    pinMode(heaterEnable, OUTPUT); // why don't I need this?
+    pinMode(heaterEnable, OUTPUT);
     pinMode(pumpEnable, OUTPUT);
     pinMode(augerEnable, OUTPUT);
     pinMode(agitatorEnable, OUTPUT);
@@ -103,25 +103,25 @@ void loop () {
 
     // turn heater on
     analogWrite(heaterEnable, 255);
-    timedWait(300000, true);
+    timedWait(2000, true); // set back to 300000 later
     
     // turn heater off
     analogWrite(heaterEnable, 0);
-    timedWait(5000);
+    timedWait(2000);
 
     // turn on pump
-    analogWrite(pumpEnable, 200);
-    timedWait(5000);
+    analogWrite(pumpEnable, 255);
+    timedWait(2000); // TIMED: for 8 oz of water run for ~240000 ms or 4 minutes
 
     // turn off pump
     analogWrite(pumpEnable, 0);
-    timedWait(3000);
+    timedWait(2000);
 
     // turn on auger and agitator on
-    analogWrite(augerEnable, 100);
+    analogWrite(augerEnable, 200);
     analogWrite(agitatorEnable, 100);
 
-    timedWait(5000);
+    timedWait(60000); // time later
 
     // turn auger off while keeping agitator on
     analogWrite(augerEnable, 0);
