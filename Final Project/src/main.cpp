@@ -104,7 +104,7 @@ void loop () {
     // turn heater on
     analogWrite(heaterEnable, 255);
     Serial.println("Heater On");
-    timedWait(180000, true); // set back to 300000 later
+    timedWait(2000, true); // set back to 300000 later: test at 180000
     
     
     // turn heater off
@@ -123,11 +123,11 @@ void loop () {
     timedWait(2000);
 
     // turn on auger and agitator on
-    analogWrite(augerEnable, 200);
+    analogWrite(augerEnable, 70); // test lower PWM for auger
     analogWrite(agitatorEnable, 100);
     Serial.println("Auger & Agitator On");
 
-    timedWait(2000); // time later
+    timedWait(30000); // time later
 
     // turn auger off while keeping agitator on
     analogWrite(augerEnable, 0);
