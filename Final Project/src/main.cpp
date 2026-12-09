@@ -23,6 +23,7 @@ const float BETA = 3950.0;
 
 unsigned long lastTempRead = 0;
 const unsigned long TEMP_INTERVAL = 1000;
+const float TARGET_TEMPERATURE = 37; // Target temp in degrees C
 
 // Note for future: Goal temp for resevoir is ~37 degrees C
 
@@ -98,24 +99,57 @@ void setup () {
 
 void loop () {
 
-    // reset temp timer
+        // reset temp timer
     lastTempRead = millis();
 
     // turn heater on
     analogWrite(heaterEnable, 255);
     Serial.println("Heater On");
-    timedWait(720000, true); // max time = 720000 ms or 12 minutes
-    
-    
+
+    unsigned long heatingStartTime = millis();
+    float temperature = readTemperature();
+
+    // Continue heating until target temperature or max heating time is reached
+    while (temperature < TARGET_TEMPERATURE &&
+           millis() - heatingStartTime < 2000) { // max heating time = 720000
+
+        if (millis() - lastTempRead >= TEMP_INTERVAL) {
+
+            lastTempRead = millis();
+
+            temperature = readTemperature();
+
+            if (isnan(temperature)) {
+                Serial.println("Invalid thermistor reading");
+            }
+            else {
+                Serial.print("Temperature: ");
+                Serial.print(temperature);
+                Serial.println(" C");
+            }
+        }
+    }
+
     // turn heater off
     analogWrite(heaterEnable, 0);
     Serial.println("Heater Off");
+
+    if (!isnan(temperature) && temperature >= TARGET_TEMPERATURE) {
+        Serial.println("Target Temperature Reached");
+    }
+    else {
+        Serial.println("Maximum Heating Time Reached");
+    }
+
     timedWait(2000);
     
+
+
+
     // turn on pump
     analogWrite(pumpEnable, 255);
     Serial.println("Pump On");
-    timedWait(2000); // TIMED: for 8 oz of water run for ~240000 ms or 4 minutes
+    timedWait(240000); // TIMED: for 8 oz of water run for ~240000 ms or 4 minutes might actually be for 6 oz
 
     // turn off pump
     analogWrite(pumpEnable, 0);
@@ -123,7 +157,7 @@ void loop () {
     timedWait(2000);
 
     // turn on auger and agitator on
-    analogWrite(augerEnable, 225); // test lower PWM for auger
+    analogWrite(augerEnable, 225);
 
     analogWrite(agitatorEnable, 100);
     Serial.println("Auger & Agitator On");
