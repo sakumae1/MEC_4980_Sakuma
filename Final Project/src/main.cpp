@@ -19,7 +19,7 @@ const float SERIES_RESISTOR = 100000.0;
 const float NOMINAL_RESISTANCE = 100000.0;
 const float NOMINAL_TEMPERATURE = 298.15; // Standard temp in Kelvin
 
-const float BETA = 3950.0; // verify later
+const float BETA = 3950.0;
 
 unsigned long lastTempRead = 0;
 const unsigned long TEMP_INTERVAL = 1000;
@@ -92,7 +92,7 @@ void setup () {
     analogWrite(pumpEnable, 0);
     analogWrite(augerEnable, 0);
     analogWrite(agitatorEnable, 0);
-    delay(2000);
+    delay(10000);
     Serial.println("System Ready");
 }
 
@@ -104,7 +104,7 @@ void loop () {
     // turn heater on
     analogWrite(heaterEnable, 255);
     Serial.println("Heater On");
-    timedWait(2000, true); // set back to 300000 later: test at 180000
+    timedWait(720000, true); // max time = 720000 ms or 12 minutes
     
     
     // turn heater off
@@ -123,11 +123,12 @@ void loop () {
     timedWait(2000);
 
     // turn on auger and agitator on
-    analogWrite(augerEnable, 70); // test lower PWM for auger
+    analogWrite(augerEnable, 225); // test lower PWM for auger
+
     analogWrite(agitatorEnable, 100);
     Serial.println("Auger & Agitator On");
 
-    timedWait(30000); // time later
+    timedWait(2000); // set back to 60000 later
 
     // turn auger off while keeping agitator on
     analogWrite(augerEnable, 0);
