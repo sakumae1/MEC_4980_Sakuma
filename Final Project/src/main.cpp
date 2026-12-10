@@ -1,6 +1,8 @@
 #include <Arduino.h>
 #include <math.h>
 
+// NOTE: Timing values were done for Demo Video
+
 // heater pin
 const int heaterEnable = 12;
 
@@ -24,8 +26,6 @@ const float BETA = 3950.0;
 unsigned long lastTempRead = 0;
 const unsigned long TEMP_INTERVAL = 1000;
 const float TARGET_TEMPERATURE = 37; // Target temp in degrees C
-
-// Note for future: Goal temp for resevoir is ~37 degrees C
 
 // temperature function
 float readTemperature() {
@@ -51,6 +51,8 @@ float readTemperature() {
     return steinhart - 273.15;
 }
 
+
+// time keeping function
 void timedWait(unsigned long duration, bool senseTemperature = false) {
 
     unsigned long startTime = millis();
@@ -75,6 +77,7 @@ void timedWait(unsigned long duration, bool senseTemperature = false) {
     }
 }
 
+// setup
 void setup () {
     Serial.begin(115200);
 
@@ -97,9 +100,10 @@ void setup () {
     Serial.println("System Ready");
 }
 
+// main loop
 void loop () {
 
-        // reset temp timer
+    // reset temp timer
     lastTempRead = millis();
 
     // turn heater on
@@ -111,7 +115,7 @@ void loop () {
 
     // Continue heating until target temperature or max heating time is reached
     while (temperature < TARGET_TEMPERATURE &&
-           millis() - heatingStartTime < 2000) { // max heating time = 720000
+           millis() - heatingStartTime < 120000) { // (Demo max heating time = 120000ms) (actual max heating time = 720000)
 
         if (millis() - lastTempRead >= TEMP_INTERVAL) {
 
@@ -149,7 +153,7 @@ void loop () {
     // turn on pump
     analogWrite(pumpEnable, 255);
     Serial.println("Pump On");
-    timedWait(240000); // TIMED: for 8 oz of water run for ~240000 ms or 4 minutes might actually be for 6 oz
+    timedWait(120000); // TIMED: for 6 oz of water run for ~240000 ms or 4 minutes (Demo uses 2 minutes for 3 oz of water)
 
     // turn off pump
     analogWrite(pumpEnable, 0);
@@ -162,7 +166,7 @@ void loop () {
     analogWrite(agitatorEnable, 100);
     Serial.println("Auger & Agitator On");
 
-    timedWait(2000); // set back to 60000 later
+    timedWait(10000); // timed to dispence an appropriate amount of powder for 6 oz of water
 
     // turn auger off while keeping agitator on
     analogWrite(augerEnable, 0);
